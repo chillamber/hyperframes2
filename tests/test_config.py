@@ -19,11 +19,24 @@ REPO = Path(__file__).resolve().parents[1]
 UBS = REPO / "clients" / "ubs"
 
 
+# A small catalogue for tests that edit it, so they don't depend on the real one.
+SMALL_CATALOG = """file,brand,model,colorway,gender,sizes,price_lek,tags
+,Nike,Pegasus 41 GTX,,male,40-45,,waterproof
+,Nike,Air Max 270 GTX,,male,40-45,,waterproof
+,Adidas,Samba,,female,36-40,,
+,New Balance,9060,,both,36-45,,
+,Hoka,,,male,40-45,,
+,Asics,GEL-NYC,,,,,
+"""
+
+
 @pytest.fixture
 def ubs(tmp_path: Path) -> Path:
-    """A writable copy of the UBS config (without the heavy reference media)."""
+    """A writable copy of the UBS config with SMALL_CATALOG and no photos or media."""
     dst = tmp_path / "ubs"
-    shutil.copytree(UBS, dst, ignore=shutil.ignore_patterns("reference", "*.mp4"))
+    shutil.copytree(UBS, dst, ignore=shutil.ignore_patterns("reference", "catalog"))
+    (dst / "catalog").mkdir()
+    (dst / "catalog.csv").write_text(SMALL_CATALOG)
     return dst
 
 
@@ -37,25 +50,38 @@ def test_ubs_config_loads_without_errors():
     assert c.brand.name == "UBS"
     assert c.meta.ad_account_id == "act_2202158529921537"
     assert c.meta.client_timezone == "Europe/Tirane"
-    assert len(c.catalog) == 15  # 16 rows, Hoka has no model name yet
+    assert len(c.catalog) > 200
+    assert all(it.file is not None for it in c.catalog)  # every row is a cut-out
     require(c)
 
 
-def test_ubs_warns_about_what_is_missing():
+def test_real_catalog_keys_and_gender():
     c = load_client(UBS)
+    nb = c.item("new-balance-9060-15-1")
+    assert nb is not None and nb.fits("male") and nb.fits("female")
+    samba = c.item("adidas-samba-16-1")
+    assert samba is not None and samba.fits("female") and not samba.fits("male")
+    assert "waterproof" in c.item("the-north-face-vectiv-enduris-42-1").tags
+
+
+def test_warns_about_what_is_missing(ubs: Path):
+    (ubs / "logo" / "ubs_logo.png").unlink()
+    c = load_client(ubs)
     text = "\n".join(map(str, c.issues))
+    assert errors(c.issues) == []
     assert "Hoka: model name is empty" in text
     assert "logo/ubs_logo.png not found" in text
-    assert "have no photo" in text
+    assert "5 models have no photo" in text
+    assert "1 rows (1 models) have no gender yet" in text
 
 
-def test_catalog_keys_and_gender():
-    c = load_client(UBS)
+def test_model_without_gender_fits_no_ad(ubs: Path):
+    c = load_client(ubs)
+    asics = c.item("asics-gel-nyc")
+    assert asics.gender is None and not asics.fits("male") and not asics.fits("female")
     nb = c.item("new-balance-9060")
-    assert nb is not None and nb.fits("male") and nb.fits("female")
-    samba = c.item("adidas-samba")
-    assert samba is not None and not samba.fits("male")
-    assert c.item("the-north-face-vectiv-enduris-jeshile").tags == ("waterproof",)
+    assert nb.fits("male") and nb.fits("female")
+    assert not c.item("adidas-samba").fits("male")
 
 
 def test_parse_sizes_and_slugify():
@@ -158,7 +184,7 @@ def test_campaign_requires_photos_and_matching_gender(ubs: Path):
     _, issues = load_campaign(c, "test")
     assert sum("has no photo" in i.message for i in issues) == 2
 
-    _give_photos(ubs, 4, 5)  # Pegasus 41 GTX, Air Max 270 GTX
+    _give_photos(ubs, 2, 3)  # Pegasus 41 GTX, Air Max 270 GTX
     c = load_client(ubs)
     camp, issues = load_campaign(c, "test")
     assert errors(issues) == [], issues
@@ -172,7 +198,7 @@ def test_campaign_requires_photos_and_matching_gender(ubs: Path):
 
 
 def test_campaign_shape_and_banned_words(ubs: Path):
-    _give_photos(ubs, 4, 5)
+    _give_photos(ubs, 2, 3)
     _write_campaign(ubs, _campaign(format="single"))
     _, issues = load_campaign(load_client(ubs), "test")
     assert any("exactly 1 card" in i.message for i in issues)

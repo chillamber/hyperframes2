@@ -197,15 +197,16 @@ class CatalogItem(Strict):
     brand: str
     model: str
     colorway: str = ""
-    gender: Gender
-    sizes: str
+    gender: Gender | None = None  # None = not confirmed yet; the model can't be used in ads
+    sizes: str = ""
     price_lek: Annotated[int, Field(gt=0)] | None = None
     tags: tuple[str, ...] = ()
 
     @field_validator("sizes")
     @classmethod
     def _sizes(cls, v: str) -> str:
-        parse_sizes(v)
+        if v:
+            parse_sizes(v)
         return v
 
     @property
@@ -218,7 +219,7 @@ class CatalogItem(Strict):
         return f"{self.brand} {self.model}".strip()
 
     def fits(self, gender: AdGender) -> bool:
-        return self.gender in (gender, "both")
+        return self.gender is not None and self.gender in (gender, "both")
 
 
 CATALOG_COLUMNS = ["file", "brand", "model", "colorway", "gender", "sizes", "price_lek", "tags"]
@@ -412,7 +413,7 @@ def load_catalog(path: Path, issues: list[Issue]) -> list[CatalogItem]:
                     brand=row["brand"],
                     model=row["model"],
                     colorway=row["colorway"],
-                    gender=row["gender"],  # type: ignore[arg-type]
+                    gender=row["gender"] or None,  # type: ignore[arg-type]
                     sizes=row["sizes"],
                     price_lek=int(row["price_lek"]) if row["price_lek"] else None,
                     tags=tuple(t.strip() for t in row["tags"].split(";") if t.strip()),
@@ -472,12 +473,12 @@ def load_client(root: Path) -> Client:
             issues.append(
                 Issue("error", f"catalog.csv row {it.row}", f"photo catalog/{it.file} not found")
             )
-        if it.price_lek is None:
-            issues.append(
-                Issue(
-                    "warning", f"catalog.csv row {it.row}", f"{it.display_name}: price_lek is empty"
-                )
-            )
+    _warn_models(issues, [it for it in client.catalog if it.price_lek is None], "have no price_lek")
+    _warn_models(
+        issues,
+        [it for it in client.catalog if it.gender is None],
+        "have no gender yet and cannot be used in ads until it is filled in",
+    )
     if no_photo:
         names = ", ".join(it.display_name for it in no_photo)
         issues.append(
@@ -489,6 +490,20 @@ def load_client(root: Path) -> Client:
             )
         )
     return client
+
+
+def _warn_models(issues: list[Issue], items: list[CatalogItem], what: str) -> None:
+    """One warning per problem, listing each model once (a model can have many colourways)."""
+    if not items:
+        return
+    names = list(dict.fromkeys(it.display_name for it in items))
+    issues.append(
+        Issue(
+            "warning",
+            "catalog.csv",
+            f"{len(items)} rows ({len(names)} models) {what}: " + ", ".join(names),
+        )
+    )
 
 
 def load_campaign(client: Client, name: str) -> tuple[Campaign | None, list[Issue]]:
@@ -521,7 +536,8 @@ def load_campaign(client: Client, name: str) -> tuple[Campaign | None, list[Issu
                     Issue(
                         "error",
                         where,
-                        f"{item.display_name} is tagged {item.gender}, ad is {ad.gender}",
+                        f"{item.display_name} is tagged {item.gender or 'no gender'}, "
+                        f"ad is {ad.gender}",
                     )
                 )
         for i, card in enumerate(ad.cards):
