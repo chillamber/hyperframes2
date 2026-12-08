@@ -1,0 +1,35 @@
+# Nxjerrë nga reklamat e dhjetorit 2026. Kontrolloje dhe ndrysho ku duhet.
+name: UBS
+full_name: Urban Brand Syndicate
+instagram: "@ubs.al"
+language: sq
+logo: logo/ubs_logo.png          # MUNGON: PNG pa sfond
+colors:
+  background: "#F7F7F5"
+  title: "#0A0A0A"
+  sizes_text: "#55554F"          # "Nr 40–45" dhe teksti i vogël poshtë
+fonts:
+  title: fonts/Anton-Regular.ttf          # MUNGON: shkarko nga Google Fonts (OFL)
+  body: fonts/Montserrat-Medium.ttf       # MUNGON: shkarko nga Google Fonts (OFL)
+canvas:
+  feed: [1080, 1350]
+  reels: [1080, 1920]
+icons:
+  waterproof: icons/waterproof.png        # MUNGON: badge "WATER PROOF"
+footer_text: "Na shkruaj për ngjyrën dhe numrin që dëshiron"
+sizes_default:
+  male: "40–45"
+  female: "36–40"
+banned_phrases:
+  - "origjinale"
+  - "e verifikuar"
+  - "dërgesë falas"
+  - "transport falas"
+  - "—"                     # em dash
+  - "na kërkoni më shpesh"  # supozim që nuk e dimë
+  - "modelet që na kërkoni"
+rules:
+  - "Pa çmime para 25.12; nga 25.12 deri në Vit të Ri lejohen."
+  - "Hapja e pakos para pagesës përmendet vetëm për Shqipërinë, jo për Kosovën."
+  - "Dërgesa falas thuhet vetëm në DM, kurrë në reklamë."
+  - "Teksti nuk premton foto reale kur kreativi ka foto katalogu."

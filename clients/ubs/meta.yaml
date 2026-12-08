@@ -1,0 +1,19 @@
+# ID-të e Metës për UBS. Pa token këtu: token-i ruhet me `adgen setup ubs` në keychain.
+ad_account_id: act_2202158529921537
+page_id: "116796000165091"
+instagram_user_id: "17841440262861725"
+instagram_direct_userid: "40173806095"
+ad_account_timezone: America/Los_Angeles   # llogaria është në orën e Paqësorit
+client_timezone: Europe/Tirane
+publisher: windsor        # kalon në `graph` kur aplikacioni të jetë Live
+rule_impressions: 3000
+countries: [AL, XK]
+targeting:
+  interests: ["6003384587151", "6003256793569"]   # Sneakers (footwear), Footwear
+  behaviors: ["6071631541183"]                     # Engaged Shoppers
+  advantage_audience: 0
+welcome_message:
+  male: "Përshëndetje {{user_first_name}}, mirë se erdhe te UBS! 🤍 Na thuaj cili model të ra në sy dhe çfarë numri mban, ta kontrollojmë menjëherë për ty. Në Shqipëri mund ta hapësh pakon para se të paguash, që të jesh i qetë."
+  female: "Përshëndetje {{user_first_name}}, mirë se erdhe te UBS! 🤍 Na thuaj cili model të ra në sy dhe çfarë numri mban, ta kontrollojmë menjëherë për ty. Në Shqipëri mund ta hapësh pakon para se të paguash, që të jesh e qetë."
+ice_breakers: ["Sa kushton?", "Çfarë numrash keni?", "Si bëhet porosia?"]
+auto_follow_up: false

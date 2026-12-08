@@ -8,7 +8,7 @@ The full product brief is `docs/BRIEF.md`. Read it before starting a new phase.
 
 - **One Python package, three entry points**: library (`adgen/`), CLI (`adgen ...`), local MCP server (`adgen mcp`, stdio). All three call the same core functions.
 - **Shipped as a Claude Code plugin** from a GitHub marketplace repo: `skills/adgen/SKILL.md` (steps 1–3 of the workflow) + `.mcp.json` that runs `uvx --from git+https://github.com/FrensiMusai/adgen@vX.Y.Z adgen mcp` + `userConfig` fields marked `sensitive: true` for secrets.
-- **Later (phase 5, only when asked)**: the same MCP entry point over Streamable HTTP, hosted on Vercel (Pro plan; Hobby is non-commercial), with OAuth, blob storage for uploads/outputs, and per-client encrypted tokens. Keep the core free of anything that assumes a local disk outside `clients/` and `out/` so this stays possible.
+- **Later (phase 5, only when asked)**: the same MCP entry point over Streamable HTTP, packaged as a Docker image (with ffmpeg) and hosted on **Google Cloud Run within the free tier** (scales to zero; commercial use allowed). Add OAuth, object storage for uploads/outputs, and per-client encrypted tokens. No paid hosting plans (no Vercel Pro). Keep the core free of anything that assumes a local disk outside `clients/` and `out/` so this stays possible.
 - Not doing: skill-only, Docker for end users, `.mcpb`.
 
 ## Commands
