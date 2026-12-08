@@ -1,0 +1,174 @@
+<template>
+  <style>
+  #root { position: absolute; inset: 0; overflow: hidden; background: #1c1312; }
+  #root svg, #root img { position: absolute; left: 0; top: 0; }
+  #root .layer { position: absolute; inset: 0; }
+  #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(10,4,4,0.78) 100%); }
+  #root .redglow { position: absolute; inset: 0; mix-blend-mode: screen; }
+  #root .char { position: absolute; }
+  #root .char img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+  #root .fade-bottom { -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,0) 96%); mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,0) 96%); }
+</style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="layer" id="s5-cam">
+
+<svg class="set" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <filter id="s5-clay" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s5-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="s5-glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14"/>
+  </filter>
+  <filter id="s5-soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+
+    <radialGradient id="s5-lamp" cx="0.85" cy="0.62" r="0.7">
+      <stop offset="0" stop-color="#ffb05c" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#a0522d" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s5-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16203a"/><stop offset="1" stop-color="#2d3c5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#2b1d1f"/>
+  <rect y="1100" width="1080" height="820" fill="#3c2826"/>
+  <g filter="url(#s5-clay)"><path d="M-20 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M54 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M128 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M202 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M276 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M350 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M424 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M498 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M572 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M646 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M720 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M794 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M868 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M942 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M1016 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/><path d="M1090 1160 l28 -34 l28 34 l-28 34 z" fill="none" stroke="#e2402f" stroke-width="9" opacity="0.85"/>
+    <polyline points="-20,1236 17,1212 54,1236 91,1212 128,1236 165,1212 202,1236 239,1212 276,1236 313,1212 350,1236 387,1212 424,1236 461,1212 498,1236 535,1212 572,1236 609,1212 646,1236 683,1212 720,1236 757,1212 794,1236 831,1212 868,1236 905,1212 942,1236 979,1212 1016,1236 1053,1212 1090,1236" fill="none" stroke="#c98d4f" stroke-width="7" opacity="0.7"/>
+  </g>
+  <!-- window -->
+  <g filter="url(#s5-clay)">
+    <rect x="110" y="430" width="460" height="470" rx="26" fill="url(#s5-sky)"/>
+    <circle cx="455" cy="545" r="48" fill="#f3e6cf"/>
+    <circle cx="470" cy="535" r="44" fill="#21304f" opacity="0.25"/>
+    <path d="M110 820 Q220 690 330 770 Q420 700 570 790 L570 900 L110 900 Z" fill="#27384a"/>
+    <path d="M110 870 Q260 790 400 850 Q500 820 570 860 L570 900 L110 900 Z" fill="#1d2b3a"/>
+  </g>
+  <g filter="url(#s5-clay)">
+    <rect x="96" y="416" width="488" height="498" rx="30" fill="none" stroke="#6b3e22" stroke-width="30"/>
+    <rect x="330" y="416" width="20" height="498" fill="#6b3e22"/>
+    <rect x="96" y="652" width="488" height="18" fill="#6b3e22"/>
+  </g>
+  <!-- grandfather's photo -->
+  <g filter="url(#s5-clay)">
+    <rect x="700" y="470" width="250" height="310" rx="18" fill="#8a5530"/>
+    <rect x="726" y="496" width="198" height="258" rx="10" fill="#cdb48c"/>
+    <circle cx="825" cy="590" r="46" fill="#7d6346"/>
+    <path d="M745 754 Q760 660 825 650 Q890 660 905 754 Z" fill="#6a5239"/>
+    <path d="M800 612 q25 14 50 0" stroke="#e9dcc2" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M785 560 q40 -30 80 0" stroke="#e9dcc2" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <rect width="1080" height="1920" fill="url(#s5-lamp)"/>
+  <rect width="1080" height="1920" fill="#000" opacity="0.00"/>
+  <rect width="1080" height="1920" filter="url(#s5-grain)" opacity="0.5"/>
+</svg>
+      <div class="layer" id="s5-charwrap">
+    <div class="char " id="s5-alban" style="left:20px; top:170px; width:1040px; height:1508px;">
+      <div class="layer" id="s5-alban-boil">
+      <img id="s5-neutral" src="assets/chars/alban_neutral.png" style="opacity:1" alt="alban neutral"/>
+      <img id="s5-shock" src="assets/chars/alban_shock.png" style="opacity:0" alt="alban shock"/>
+      <img id="s5-worried" src="assets/chars/alban_worried.png" style="opacity:0" alt="alban worried"/>
+      <img id="s5-worried_talk" src="assets/chars/alban_worried_talk.png" style="opacity:0" alt="alban worried_talk"/>
+      <img id="s5-neutral_talk" src="assets/chars/alban_neutral_talk.png" style="opacity:0" alt="alban neutral_talk"/>
+      </div>
+    </div>
+      </div>
+<div class="layer" style="transform: translate(-40px, 430px);"></div>
+
+<svg class="fg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <filter id="s5b-clay" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s5b-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="s5b-glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14"/>
+  </filter>
+  <filter id="s5b-soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+  <g filter="url(#s5b-clay)">
+    <path d="M-40 1470 Q300 1410 540 1440 Q800 1470 1120 1420 L1120 1960 L-40 1960 Z" fill="#b8342a"/>
+    <rect x="-20" y="1500" width="1120" height="26" fill="#8f2a20"/><rect x="-20" y="1534" width="1120" height="50" fill="#f3e6cf"/><rect x="-20" y="1592" width="1120" height="26" fill="#1f1a18"/><rect x="-20" y="1626" width="1120" height="50" fill="#e2402f"/><rect x="-20" y="1684" width="1120" height="26" fill="#f3e6cf"/><rect x="-20" y="1718" width="1120" height="50" fill="#8f2a20"/><path d="M-10 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M80 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M170 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M260 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M350 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M440 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M530 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M620 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M710 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M800 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M890 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M980 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/><path d="M1070 1580 l30 -36 l30 36 l-30 36 z" fill="#f3e6cf" opacity="0.9"/>
+  </g>
+  <rect width="1080" height="1920" filter="url(#s5b-grain)" opacity="0.35"/>
+</svg>
+    </div>
+    <div class="redglow" id="s5-red" style="background: radial-gradient(ellipse 60% 45% at 45% 70%, rgba(255,60,40,0.45), rgba(0,0,0,0) 70%);"></div>
+    <div class="vign"></div>
+
+  </div>
+  <script>
+  (() => {
+  
+  const FPS = 12;
+  const steps = (d) => `steps(${Math.max(1, Math.round(d * FPS))})`;
+  function seeded(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  // stop-motion "boil": the puppet is nudged a little every frame, as a real animator would.
+  function boil(tl, sel, t0, t1, amp, salt) {
+    let k = 0;
+    for (let t = t0; t < t1; t += 1 / FPS, k++) {
+      const s = k * 3 + salt;
+      tl.set(sel, { x: (seeded(s) - 0.5) * amp, y: (seeded(s + 1) - 0.5) * amp, rotation: (seeded(s + 2) - 0.5) * amp * 0.12 }, t);
+    }
+  }
+  // replacement mouths: show one layer per 12 fps frame from the voice envelope.
+  function mouth(tl, layers, states, t0, map) {
+    let prev = -1;
+    states.forEach((st, i) => {
+      const m = map ? map(st, i) : st;
+      if (m !== prev) {
+        layers.forEach((sel, j) => tl.set(sel, { opacity: j === m ? 1 : 0 }, t0 + i / FPS));
+        prev = m;
+      }
+    });
+    layers.forEach((sel, j) => tl.set(sel, { opacity: j === 0 ? 1 : 0 }, t0 + states.length / FPS));
+  }
+  // an expression change goes through a take: squash, new face, settle.
+  function take(tl, wrap, show, hide, t) {
+    tl.to(wrap, { scaleY: 0.96, scaleX: 1.03, duration: 2 / FPS, ease: steps(2 / FPS) }, t - 2 / FPS);
+    hide.forEach((h) => tl.set(h, { opacity: 0 }, t));
+    tl.set(show, { opacity: 1 }, t);
+    tl.to(wrap, { scaleY: 1.02, scaleX: 0.99, duration: 2 / FPS, ease: steps(2 / FPS) }, t);
+    tl.to(wrap, { scaleY: 1, scaleX: 1, duration: 2 / FPS, ease: steps(2 / FPS) }, t + 2 / FPS);
+  }
+
+  const tl = gsap.timeline({ paused: true });
+
+  const plan = [[0, "neutral", "neutral_talk"], [2.4, "worried", "worried_talk"], [4.1, "shock", null], [4.75, "worried", "worried_talk"]];
+  const states = [0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 1, 2, 2, 1, 0, 2, 2, 0, 2, 2, 2, 2, 2, 0, 2, 2, 1, 0, 0, 0, 0];
+  const vo = 0.15;
+  // expression windows; inside each, the base face plus its talking replacement follow the voice
+  const all = [...new Set(plan.flatMap((p) => [p[1], p[2]]).filter(Boolean))].map((k) => "#s5-" + k);
+  plan.forEach(([t, base, talk], idx) => {
+    const t0 = idx === 0 ? 0 : vo + t;
+    const t1 = idx + 1 < plan.length ? vo + plan[idx + 1][0] : 6.800000000000001;
+    if (idx > 0) take(tl, "#s5-alban-boil", "#s5-" + base, all.filter((s) => s !== "#s5-" + base), t0);
+    else all.forEach((s) => tl.set(s, { opacity: s === "#s5-" + base ? 1 : 0 }, 0));
+    if (talk) {
+      const i0 = Math.max(0, Math.floor((t0 - vo) * FPS)), i1 = Math.min(states.length, Math.ceil((t1 - vo) * FPS));
+      const seg = states.slice(i0, i1);
+      mouth(tl, ["#s5-" + base, "#s5-" + talk], seg, vo + i0 / FPS, (st, i) => (st === 2 || (st === 1 && i % 2 === 0)) ? 1 : 0);
+    }
+  });
+  boil(tl, "#s5-alban", 0, 6.80, 4, 26);
+  tl.fromTo("#s5-red", { opacity: 0.6 }, { opacity: 0.95, duration: 0.5, ease: steps(0.5), yoyo: true, repeat: 12 }, 0);
+  tl.fromTo("#s5-cam", { scale: 1 }, { scale: 1.07, duration: 0.5, ease: steps(0.5), transformOrigin: "50% 38%" }, 4.25);
+  tl.fromTo("#s5-charwrap", { rotation: 0 }, { rotation: -3, duration: 0.5, ease: steps(0.5), transformOrigin: "50% 80%" }, 2.5);
+  tl.set({}, {}, 6.800);
+  window.__timelines["s5"] = tl;
+  })();
+  </script>
+</template>

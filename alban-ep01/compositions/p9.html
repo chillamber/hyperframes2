@@ -1,0 +1,160 @@
+<template>
+  <style>
+  #root { position: absolute; inset: 0; overflow: hidden; background: #1c1312; }
+  #root svg, #root img { position: absolute; left: 0; top: 0; }
+  #root .layer { position: absolute; inset: 0; }
+  #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(10,4,4,0.78) 100%); }
+  #root .redglow { position: absolute; inset: 0; mix-blend-mode: screen; }
+  #root .char { position: absolute; }
+  #root .char img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+  #root .fade-bottom { -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,0) 96%); mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,0) 96%); }
+
+  #root .title { position: absolute; left: 0; width: 100%; top: 330px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 800; color: #f3e6cf; letter-spacing: 0.06em; text-shadow: 0 4px 0 #4a2a17, 0 10px 30px rgba(0,0,0,0.6); }
+  #root .title .big { display: block; font-size: 74px; }
+  #root .title .small { display: block; font-size: 38px; margin-top: 10px; color: #ffb39c; letter-spacing: 0.12em; }
+</style>
+  <div id="root" data-composition-id="p9" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="layer" id="p9-cam">
+
+<svg class="lahuta" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <filter id="p9l-clay" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="p9l-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="p9l-glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14"/>
+  </filter>
+  <filter id="p9l-soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+
+    <radialGradient id="p9-board" cx="0.45" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#e8cfa0"/><stop offset="1" stop-color="#b58c5a"/>
+    </radialGradient>
+    <linearGradient id="p9-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb066" stop-opacity="0.45"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#1c1312"/>
+  <g filter="url(#p9l-clay)">
+    <path d="M760 -60 L1120 -60 L1120 160 L640 760 L520 660 Z" fill="#6b3e22"/>
+    <path d="M700 -60 L760 -60 L520 660 L470 620 Z" fill="#4a2a17"/>
+    <ellipse cx="420" cy="1330" rx="470" ry="640" transform="rotate(-24 420 1330)" fill="#6b3e22"/>
+    <ellipse cx="420" cy="1330" rx="410" ry="580" transform="rotate(-24 420 1330)" fill="url(#p9-board)"/>
+    <ellipse cx="300" cy="1700" rx="140" ry="40" transform="rotate(-24 300 1700)" fill="#5c3a22"/>
+    <path d="M250 1530 l90 -40 l20 26 l-90 40 z" fill="#3b2416"/>
+  </g>
+  <g filter="url(#p9l-clay)" opacity="0.55">
+    <path d="M200 1200 q60 -40 120 0 t120 0" stroke="#8a5530" stroke-width="10" fill="none"/>
+    <path d="M160 1320 q60 -40 120 0 t120 0" stroke="#8a5530" stroke-width="10" fill="none"/>
+  </g>
+  <g id="p9-glowwrap">
+    <path id="p9-glowpath" d="M300 1510 Q600 880 980 120" stroke="#ff3b2f" stroke-width="70" fill="none" opacity="0.55" filter="url(#p9-glow)"/>
+  </g>
+  <path id="p9-string" d="M300 1510 Q600 880 980 120" stroke="#ff5a43" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path id="p9-stringcore" d="M300 1510 Q600 880 980 120" stroke="#ffd2b8" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect width="1080" height="1920" fill="url(#p9-side)"/>
+  <rect width="1080" height="1920" filter="url(#p9l-grain)" opacity="0.5"/>
+</svg>
+
+<svg class="finger" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <filter id="p9f-clay" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="p9f-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="p9f-glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14"/>
+  </filter>
+  <filter id="p9f-soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+
+    <linearGradient id="p9-fing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d79a5c"/><stop offset="1" stop-color="#a86a35"/>
+    </linearGradient>
+  </defs>
+  <g id="p9-fingerg" filter="url(#p9f-clay)">
+    <path d="M1200 1180 L760 1010 Q690 985 668 1030 Q650 1080 720 1110 L1200 1330 Z" fill="url(#p9-fing)"/>
+    <path d="M690 1020 q-16 30 10 52 q34 10 50 -16 q-10 -40 -60 -36z" fill="#f0c99a" opacity="0.85"/>
+    <path d="M850 1060 q14 30 -4 60" stroke="#8a5530" stroke-width="5" fill="none" opacity="0.6"/>
+    <path d="M1200 1330 L880 1200 Q860 1290 1000 1380 L1200 1460 Z" fill="#9b5f2e"/>
+  </g>
+</svg>
+    </div>
+    <div class="vign"></div>
+    <div class="title" id="p9-title"><span class="big">ALBAN &amp; HIS ORA</span><span class="small">PART 1 · #ORAKNOWS</span></div>
+  </div>
+  <script>
+  (() => {
+  
+  const FPS = 12;
+  const steps = (d) => `steps(${Math.max(1, Math.round(d * FPS))})`;
+  function seeded(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  // stop-motion "boil": the puppet is nudged a little every frame, as a real animator would.
+  function boil(tl, sel, t0, t1, amp, salt) {
+    let k = 0;
+    for (let t = t0; t < t1; t += 1 / FPS, k++) {
+      const s = k * 3 + salt;
+      tl.set(sel, { x: (seeded(s) - 0.5) * amp, y: (seeded(s + 1) - 0.5) * amp, rotation: (seeded(s + 2) - 0.5) * amp * 0.12 }, t);
+    }
+  }
+  // replacement mouths: show one layer per 12 fps frame from the voice envelope.
+  function mouth(tl, layers, states, t0, map) {
+    let prev = -1;
+    states.forEach((st, i) => {
+      const m = map ? map(st, i) : st;
+      if (m !== prev) {
+        layers.forEach((sel, j) => tl.set(sel, { opacity: j === m ? 1 : 0 }, t0 + i / FPS));
+        prev = m;
+      }
+    });
+    layers.forEach((sel, j) => tl.set(sel, { opacity: j === 0 ? 1 : 0 }, t0 + states.length / FPS));
+  }
+  // an expression change goes through a take: squash, new face, settle.
+  function take(tl, wrap, show, hide, t) {
+    tl.to(wrap, { scaleY: 0.96, scaleX: 1.03, duration: 2 / FPS, ease: steps(2 / FPS) }, t - 2 / FPS);
+    hide.forEach((h) => tl.set(h, { opacity: 0 }, t));
+    tl.set(show, { opacity: 1 }, t);
+    tl.to(wrap, { scaleY: 1.02, scaleX: 0.99, duration: 2 / FPS, ease: steps(2 / FPS) }, t);
+    tl.to(wrap, { scaleY: 1, scaleX: 1, duration: 2 / FPS, ease: steps(2 / FPS) }, t + 2 / FPS);
+  }
+
+  const tl = gsap.timeline({ paused: true });
+
+  const f = "#p9-fingerg";
+  // the finger rests above the string, presses, then flicks across it
+  tl.set(f, { x: 0, y: 0, rotation: 0, transformOrigin: "100% 60%" }, 0);
+  tl.to(f, { x: 18, y: 10, duration: 0.5, ease: steps(0.5) }, 1.85);
+  tl.to(f, { x: -70, y: 42, rotation: -3, duration: 2 / FPS, ease: steps(2 / FPS) }, 2.35);
+  tl.to(f, { x: 0, y: 0, rotation: 0, duration: 1.0, ease: steps(1.0) }, 2.95);
+  // the string vibrates and its glow flares, decaying
+  for (let i = 0; i < 22; i++) {
+    const a = 34 * Math.pow(0.86, i) * (i % 2 ? -1 : 1);
+    const d = `M300 1510 Q${600 + a} ${880 - a * 0.4} 980 120`;
+    ["#p9-string", "#p9-stringcore", "#p9-glowpath"].forEach((s) => tl.set(s, { attr: { d } }, 2.35 + 2 / FPS + i / FPS));
+  }
+  ["#p9-string", "#p9-stringcore", "#p9-glowpath"].forEach((s) => tl.set(s, { attr: { d: "M300 1510 Q600 880 980 120" } }, 2.35 + 24 / FPS + 2 / FPS));
+  tl.fromTo("#p9-glowpath", { opacity: 0.55 }, { opacity: 1, duration: 2 / FPS, ease: steps(2 / FPS) }, 2.35);
+  tl.to("#p9-glowpath", { opacity: 0.55, duration: 2.2, ease: steps(2.2) }, 2.65);
+  boil(tl, "#p9-cam", 0, 4.70, 3, 7);
+
+  tl.set("#p9-title", { opacity: 0 }, 0);
+  tl.fromTo("#p9-cam", { scale: 1.06 }, { scale: 1, duration: 4.10, ease: steps(4.10), transformOrigin: "55% 50%" }, 0);
+  tl.to("#p9-title", { opacity: 1, duration: 0.25, ease: "power2.out" }, 4.15);
+  tl.set("#p9-cam", { x: 0, y: 0, rotation: 0 }, 4.20);
+
+  tl.set({}, {}, 4.700);
+  window.__timelines["p9"] = tl;
+  })();
+  </script>
+</template>
