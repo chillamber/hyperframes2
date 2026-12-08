@@ -7,7 +7,7 @@ Duhen nga ti:
 1. Fotot e atleteve → clients/ubs/catalog/ (një foto për model) dhe emri i skedarit te kolona `file` e catalog.csv.
 2. catalog.csv: plotëso `colorway`, `sizes` dhe `price_lek`, dhe shto modelet e tjera në stok. Kontrollo modelin e Hokës dhe Salomon-it.
 3. Logoja e UBS pa sfond → clients/ubs/logo/ubs_logo.png
-4. Fontet Anton dhe Montserrat → clients/ubs/fonts/ (falas nga Google Fonts)
+4. ~~Fontet Anton dhe Montserrat~~ (shkarkuar nga Google Fonts, licenca OFL)
 5. Badge "WATER PROOF" → clients/ubs/icons/waterproof.png
 6. Muzika e videove → clients/ubs/music/
 7. BRIEF.md → eksporto brief-in nga Claude Docs (menuja Export → Markdown) te docs/BRIEF.md
